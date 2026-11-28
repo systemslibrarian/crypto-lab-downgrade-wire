@@ -131,11 +131,11 @@
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">Downgrade Wire</h1>
           <p class="cl-hero-sub">Negotiation stripping &amp; transcript binding · RFC 9846</p>
-          <p class="cl-hero-desc">Delete one line from a TLS ClientHello and watch two post-quantum-capable endpoints agree on classical-only X25519 — then turn the Finished MAC on and watch the same strip abort.</p>
+          <p class="cl-hero-desc">X25519MLKEM768 supplies a combined shared secret to the TLS 1.3 key schedule. Each peer checks the handshake transcript with Finished. The lab lets you disable that check for comparison.</p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
-          <p class="cl-hero-why-text">Every post-quantum migration assumes the negotiation is honest — but negotiation happens before authentication, and that gap is structural, not a bug. Whether an attacker can walk you back to the breakable option comes down to one question: is the record of what was offered bound into the key that was agreed?</p>
+          <p class="cl-hero-why-text">A valid Finished message can authenticate a negotiation that selected classical-only X25519. An endpoint that requires a hybrid group must also enforce that policy before accepting the connection.</p>
         </aside>
       </header>
     </div>

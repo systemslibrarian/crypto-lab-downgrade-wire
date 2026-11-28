@@ -444,7 +444,7 @@ export function sentinelPanel(): HTMLElement {
     h('ul', { class: 'reasons', attrs: { role: 'list' } },
       h('li', { attrs: { role: 'listitem' }, text: 'It only signals a version rollback (1.3→1.2). It says nothing about a group or cipher-suite strip inside 1.3 — which is exactly the attack in the panel above.' }),
       h('li', { attrs: { role: 'listitem' }, text: 'It is a flag to be checked, not a value the key depends on. A client that forgets the check gets zero protection, and the handshake still succeeds.' }),
-      h('li', { attrs: { role: 'listitem' }, text: 'It lives in one field. Transcript binding is a MAC over everything that was said, so there is no single byte to remember to inspect.' }),
+      h('li', { attrs: { role: 'listitem' }, text: 'It lives in one field. Each peer verifies a Finished MAC over the hash of the handshake messages preceding that Finished message, using a key derived from the handshake secrets.' }),
     ),
   );
 }
