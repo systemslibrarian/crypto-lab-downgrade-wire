@@ -85,6 +85,18 @@ describe('policy: PQC preferred vs PQC required (same strip, one config line)', 
     );
     expect(r.verdict).toBe('DOWNGRADE_ALARM');
   });
+
+  it('rejects a valid below-floor result even when both peers authenticate the same transcript', async () => {
+    const r = await runHandshake(
+      cfg({ clientOffer: ['x25519'], transcriptBinding: true, policy: 'required' }),
+    );
+    expect(r.negotiatedGroup).toBe('x25519');
+    expect(r.finished?.verified).toBe(true);
+    expect(r.finished?.clientOfferHex).toBe(r.finished?.serverSawHex);
+    expect(r.crypto).toEqual({ kind: 'aborted', reason: 'policy-reject' });
+    expect(r.verdict).toBe('POLICY_DENIED');
+    expect(r.sessionKey).toBeNull();
+  });
 });
 
 describe('degenerate cases', () => {

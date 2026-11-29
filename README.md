@@ -64,7 +64,9 @@ counterfactual used to show what TLS 1.3 prevents.
    the downgrade anyway.
 6. **The same shape, for thirty years** — FREAK and Logjam as negotiation edits
    landed before authentication, and POODLE as the version-rollback cousin that
-   went round the negotiation entirely.
+   went round the negotiation entirely; a four-axis comparison reproduces the
+   2019 downgrade taxonomy, and the Bluetooth/BLE KNOB study shows the same
+   authenticate-and-enforce-minimum invariant outside TLS.
 7. **What is real, and what this does not prove** — the honest scope boundary and
    the non-goals, each linking to the sibling lab that owns it.
 
@@ -118,6 +120,20 @@ historical attacks are why these defenses exist: FREAK and Logjam, because a TLS
 server signature did not cover the option it had chosen; POODLE, because clients
 retried at lower versions, which is what `TLS_FALLBACK_SCSV` and the sentinel answer.
 
+The lesson separates three defenses that are easy to conflate: TLS 1.3 authenticates
+what was negotiated; each endpoint still has to enforce its own minimum acceptable
+strength; and retry policy needs authenticated prior capability or policy if it is to
+fail closed. [DSTC](https://arxiv.org/abs/1809.05674) is included only as a historical
+2018 research proposal for the third rung, not as a current standard, recommendation,
+or prevalence claim.
+
+The historical comparison reproduces FREAK, Logjam, and POODLE classifications from
+the four-axis [2019 downgrade taxonomy](https://www.cs.ox.ac.uk/files/10583/1809.05681.pdf).
+That paper analysed fifteen notable published cases available to its authors; the
+lesson does not present that set as an exhaustive current survey. The cross-protocol
+analogy comes from the 2020 [Bluetooth/BLE KNOB study](https://www.cs.ox.ac.uk/files/12712/3394497.pdf).
+Its entropy values and device counts are dated study results, not current prevalence.
+
 ## How to Run Locally
 
 ```bash
@@ -156,7 +172,8 @@ The Vitest suite includes these known-answer tests:
 - `src/negotiation/handshake.test.ts` — the negotiation logic: honest PQ handshake,
   the strip completing unbound (result COMPLETED / verdict ALARM — the separation),
   the strip aborting bound (with the 1,222-byte key_share deletion asserted), policy
-  preferred-vs-required, and degenerate cases.
+  preferred-vs-required, rejection of a valid below-floor result even when the
+  transcript matches, and degenerate cases.
 - `src/negotiation/failopen.test.ts` — fail-closed vs fail-open retry outcomes.
 
 **Narrative-correctness gate:** `e2e/strip.spec.ts` (Playwright) asserts the copy
