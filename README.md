@@ -57,8 +57,12 @@ counterfactual used to show what TLS 1.3 prevents.
    policies, side by side. Identical code; one setting turns a silent downgrade into
    a loud failure.
 4. **The weaker cousin: the downgrade sentinel** — RFC 9846 §4.2.3's `DOWNGRD`
-   magic bytes in `ServerHello.random`, and why a sentinel is weaker than transcript
-   binding (narrow scope, opt-in check, single field).
+   magic bytes in `ServerHello.random` and their narrow version-rollback scope.
+   A TLS 1.3 client receiving a TLS 1.2-or-earlier ServerHello must check both
+   markers and abort on a match. The unchecked state is deliberately
+   nonconforming. The client checks the marker separately within
+   `ServerHello.random`, which also feeds the original TLS 1.2 master-secret
+   derivation (RFC 5246 §8.1).
 5. **Downgrade by denial of service** — transcript binding makes the strip fail
    *closed*, but a fail-open retry policy that drops PQ on error hands the attacker
    the downgrade anyway.
