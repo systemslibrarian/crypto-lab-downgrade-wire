@@ -1,0 +1,71 @@
+{
+  "checkedUtc": "2026-12-21T14:19:33.887551+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL31224",
+      "catalogRowAtCheck": 57736,
+      "doi": "10.17487/RFC9846",
+      "crossrefDoi": "10.17487/rfc9846",
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.3",
+      "authors": [
+        "E. Rescorla"
+      ],
+      "year": 2026,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9846",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9846",
+      "sourceSectionsConsulted": "4.2.2",
+      "catalogIdentityStatus": "verified"
+    },
+    {
+      "doi": "10.17487/rfc5246",
+      "crossrefDoi": "10.17487/rfc5246",
+      "title": "The Transport Layer Security (TLS) Protocol Version 1.2",
+      "crossrefTitle": [
+        "The Transport Layer Security (TLS) Protocol Version 1.2"
+      ],
+      "crossrefAuthors": [
+        {
+          "given": "T.",
+          "family": "Dierks",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "E.",
+          "family": "Rescorla",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "authors": [
+        "T. Dierks",
+        "E. Rescorla"
+      ],
+      "year": 2008,
+      "publisher": "RFC Editor",
+      "venue": "RFC 5246",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc5246",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/rfc5246",
+      "catalogId": "CL21374",
+      "catalogRowAtCheck": 46174,
+      "citation": "T. Dierks, E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.2. RFC 5246, 2008.",
+      "editionNote": "Historical TLS 1.2 specification. The publisher lists it as obsoleted by later TLS specifications."
+    }
+  ]
+}
