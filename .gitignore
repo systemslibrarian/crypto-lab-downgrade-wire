@@ -7,3 +7,4 @@ playwright-report
 memory/
 
 chat.md
+__pycache__/

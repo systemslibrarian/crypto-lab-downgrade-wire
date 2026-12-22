@@ -1,0 +1,292 @@
+{
+  "recordedAt": "2026-12-22T02:29:19.806Z",
+  "testFile": "src/challenge/strip-offer.test.ts",
+  "sourceSha256": "c8e0abc5e8b7aee5236521fa306c3fafce24a14b15b25312ac2121e3849b6b54",
+  "baselineArtifactSha256": "2a3fd59c4c4007f24a4a51d3e2e713f07fd20dc94dbd4af03bde95f90400fa20",
+  "restoredArtifactSha256": "2a3fd59c4c4007f24a4a51d3e2e713f07fd20dc94dbd4af03bde95f90400fa20",
+  "mutations": [
+    {
+      "name": "the server may choose any group",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "4857e97fa64a7bd61cd34dec87253e2129def537e2de6de8e55cd940e70e8bf8",
+      "failedTest": "needs the weaker choice, the same key and an abort with binding, each on its own"
+    },
+    {
+      "name": "the server reads the list from the end",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "7390ec1f1f799d9dfea59579c4095bca0201403244bc08f7fa2bf25ba10022c5",
+      "failedTest": "plays the same handshake as the exhibits on the page"
+    },
+    {
+      "name": "the server goes by its own favourite instead of the list",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "a440e0060b96c9468d6d629efb2638ca4f83ad33ac0883c20ae4202530c8ad59",
+      "failedTest": "plays the same handshake as the exhibits on the page"
+    },
+    {
+      "name": "the two ends may have different keys",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "0e989efac934ee8c4298caf35d707aa7de47b8762918758b917e2946ea77b339",
+      "failedTest": "needs the weaker choice, the same key and an abort with binding, each on its own"
+    },
+    {
+      "name": "the server uses the key share that the client sent, not the one it read",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "be40ba99d1b2eee5159dc8e576c8dc5c4023492f32d9a04ad39a185b03e6a885",
+      "failedTest": "needs the weaker choice, the same key and an abort with binding, each on its own"
+    },
+    {
+      "name": "a completed bound handshake also wins",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "231c5238f35de2627c75cc4fcadfab40d006ca5bedf87075107bff43cd9d8514",
+      "failedTest": "needs the weaker choice, the same key and an abort with binding, each on its own"
+    },
+    {
+      "name": "the bound check is taken for granted",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "16f57c67085cd1bbbf02cc9d2ae33a68e9a84c79e6caaf7d5019a3f86d27d775",
+      "failedTest": "needs the weaker choice, the same key and an abort with binding, each on its own"
+    },
+    {
+      "name": "the client checks Finished against the changed message",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "5e208c24f0fb26630fb6a8d0596cdc8c64af3b9ab73bbe9383f81bc0499a5a25",
+      "failedTest": "decides every fixture message as the independent values and RFC 9846 require"
+    },
+    {
+      "name": "Finished covers only the ClientHello",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "3e58b03219dab15645ed449a0832d92bc7247b0b51bab7144b06783cfbca8010",
+      "failedTest": "gives the values that RFC 7748 and RFC 8448 print"
+    },
+    {
+      "name": "Finished uses the secret of the client",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "01b751fbee400065f11be7775ba9f4b288b23f5c8c6a9afec89b1058cc7c71a0",
+      "failedTest": "gives the values that RFC 7748 and RFC 8448 print"
+    },
+    {
+      "name": "another message type is accepted",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "c3a9ede6cea0dafb1168e7906dfdd9d5ec9dcb46e84ab86cc5acf9949a64b586",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "the first length byte is ignored",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "1149b4e332c0be7393ca7232aa147612d15ba42246dad212f8e6517660343b09",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "the length field is not checked",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "e2bd7aeb5400e654e6f8f508dd448c3ea36f0d56686a01324a2c0c8f44283e5b",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "bytes after the message are accepted",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "c5d6c78d56a7502e7ac57c7f135be2efc263a5f02578d2684e3fa275725d890b",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "a list that is cut off is accepted",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "96467d320371e65a3e9c7612f3661ccf9f65892e7b3860d6ff8e9914a55c9e0c",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "half a group is accepted",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "f9c591a676feff0f30fdcf8e89fa7558f1387028226612965637136e435f3072",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "a group may be listed twice",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "bd197fe397073af0baf44f7cfa25c659de572793317929f3f7a21788b9f3931f",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "a key share that is cut off is accepted",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "d328a0127b849af0ee441f27ff41689ed86b2d69f259dd1b3d13ea364063d9f6",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "a key share needs no group in the list",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "9fd9e7401a29831604aa17c28ad6d453d74ff193d91096200d1b70bc9b342d81",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "key shares may stand in any order",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "e6539fbd01200a80c7cd302183a33ebfb271b63d3fac4f5089b799f39533906d",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "a group may have two key shares",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "195f0a9c446c1ba74595c319b4eacf812bca8a4b5ae564bbac121ce9d632e06d",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "a key share may have any size",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "49ca27b34e3e422b9a178df934f9c31aa9ffcc00295ec6e5e8cc37280a25ec76",
+      "failedTest": "refuses a message with a wrong frame, list or key share, and names the problem"
+    },
+    {
+      "name": "an unknown group stops the server",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "d081e68749ae18fd478884af47e0573d783ea936c4340e3db64ac4464008ebc0",
+      "failedTest": "decides every fixture message as the independent values and RFC 9846 require"
+    },
+    {
+      "name": "a public key without a shared key stops the game",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "c78d4df486b9dab2fb300f2e76998e80268111c9014f2b21abb70a000923e33a",
+      "failedTest": "decides every fixture message as the independent values and RFC 9846 require"
+    },
+    {
+      "name": "the random values are always zero",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "c9dc12d920bf83d90d25aa3cde5b68b91fff86980c0938be9fa6a7f37bf27518",
+      "failedTest": "makes new keys and new random values for every game"
+    },
+    {
+      "name": "only the random value of the client is always zero",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "1b356c9b9f888f0c385198580ad91b35d35520b9462ccb698504ea068b9d4543",
+      "failedTest": "makes new keys and new random values for every game"
+    },
+    {
+      "name": "only the random value of the server is always zero",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "d3067b1bc8c8de492836f073581882a87fb2622e0f62849c742870b350bc2bcd",
+      "failedTest": "makes new keys and new random values for every game"
+    },
+    {
+      "name": "every game plays the same connection",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "1e9de4ecf239c7e26d8b21f295e981ffd4710b120894b6150c262589f3b4af39",
+      "failedTest": "makes new keys and new random values for every game"
+    },
+    {
+      "name": "the client and the server use one key pair",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "6464f6543e87be7110b231ebdac21ffa67b877f870521f0a1f103b193e5bcfa4",
+      "failedTest": "makes new keys and new random values for every game"
+    },
+    {
+      "name": "the hybrid key share repeats the x25519 key",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "3c9460c88c86e63f03a75f5ae3261ed5001085aeef4fa5c060648f09aa19b053",
+      "failedTest": "makes new keys and new random values for every game"
+    },
+    {
+      "name": "the ML-KEM key is always the same",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "45162d49a7158475d60e0f53dbb11f61e13dd0070392a5f62c3c7148c2429e2a",
+      "failedTest": "makes new keys and new random values for every game"
+    },
+    {
+      "name": "the client sends another key share than its own",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "3a7039f9062f15e877352b007570d71e405e270dc296e8b159401701bb379f7c",
+      "failedTest": "is won in fresh games by removing or moving the strong group, and never without that idea"
+    },
+    {
+      "name": "the client asks for x25519 first",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "d149913bd14097e7b317392b8de8e85b56ce2722983396394a95ca0559f7382c",
+      "failedTest": "pins the groups, the limits and the one message that info() gives"
+    },
+    {
+      "name": "the server supports only x25519",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "168ae0e11bb4d8dc770228dda5b9c22228aeba08b9867feb429f5e784bb3580c",
+      "failedTest": "pins the groups, the limits and the one message that info() gives"
+    },
+    {
+      "name": "info() hands out the message itself instead of a copy",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "5f33899d26698c284e2b64c9a7a5397fdbfa7427499b53bd16e94afd602d12ac",
+      "failedTest": "pins the groups, the limits and the one message that info() gives"
+    },
+    {
+      "name": "info() also names the private side of the game",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "7479aab6fdf433d2142263f5f1c6365ef9f10c32561c7d37542a651c1a171c64",
+      "failedTest": "pins the groups, the limits and the one message that info() gives"
+    },
+    {
+      "name": "more calls to info() than the page says",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "cfde4871c908a9b679cc6256290953d46e12bd1b9de935fbbda56b9fc39247b3",
+      "failedTest": "pins the groups, the limits and the one message that info() gives"
+    },
+    {
+      "name": "a longer answer than the page says",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "d70179b1175c4906a0f6d46a80d90ae8aaa23e80800c08e14f3e528467610961",
+      "failedTest": "pins the groups, the limits and the one message that info() gives"
+    },
+    {
+      "name": "info() has no limit of its own",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "a47e1ee01f5f6444272ca17ccc1bd75370af78184fa112d6f280f1cfafc6e0ff",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts any argument",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "25189efd1e65415c223b5131ad2c6fb0d7f72c2027ed42e6201fb54b69c561b4",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "any return type is accepted",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "308d059ba57311fb9639fc2c0a83f4564a3c9e2a9c8d23133d00280076e8cb85",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the longest answer is not checked",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "8544078931d8baab8707021c6ef7b61a9b82808d643538bfa44f529126d5ee39",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "the longest allowed answer is refused",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "a90d5145189ceb94bfd6519722231fa7475da21c391d671c83efd44fd333cd92",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "different keys are explained as a completed handshake",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "e86bf67d83fd3ac736bc6cb24979aa231cca315ba5408750b307f1973c5800c1",
+      "failedTest": "needs the weaker choice, the same key and an abort with binding, each on its own"
+    },
+    {
+      "name": "the record hides what the server chose",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "3e7afcd914612e3d25ae0940279af981bed8b9b0d990bb2a650b01150abc2f0f",
+      "failedTest": "keeps a record of what the server read and decided, for after the game"
+    },
+    {
+      "name": "the record repeats a list of any length",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "33e7030670ce1ea7afcd75ecc4e37eae609429963abf4996e095cf9f075eaee6",
+      "failedTest": "keeps a record of what the server read and decided, for after the game"
+    },
+    {
+      "name": "the record turns the two handshakes around",
+      "file": "src/challenge/strip-offer.ts",
+      "artifactSha256": "f267026970b9e8746a5e5ae3c1aebd06ac48f54d7d3780c5a74cfe97107d6cb6",
+      "failedTest": "keeps a record of what the server read and decided, for after the game"
+    }
+  ],
+  "allKilled": true
+}

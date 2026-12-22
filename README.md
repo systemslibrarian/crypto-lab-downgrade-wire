@@ -35,6 +35,9 @@ This lab builds that negotiation and one real defense against tampering with it:
 *security verdict* are separate. A handshake can report "COMPLETED ✓" and still be
 a security failure — a silent downgrade renders as **ALARM**, never green.
 
+In the **Challenge** at the end of the page, students write the strip themselves in Python and
+measure how often it works, without transcript binding and with it.
+
 **This is not production crypto.** It is a teaching demo. There is no real network,
 no certificate/authentication step, and the "unbound" mode is a deliberately-broken
 counterfactual used to show what TLS 1.3 prevents.
@@ -73,6 +76,48 @@ counterfactual used to show what TLS 1.3 prevents.
    authenticate-and-enforce-minimum invariant outside TLS.
 7. **What is real, and what this does not prove** — the honest scope boundary and
    the non-goals, each linking to the sibling lab that owns it.
+8. **Challenge** — students write the strip themselves in Python and measure how often
+   it works. The next section describes it.
+
+## Challenge: Strip the Offer in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/#challenge)
+lets students write and run Python in the page. It has one exercise at beginner level: the attack
+that the panel "Break it yourself: strip the offer" shows. The program stands between a client and a
+server that both support `X25519MLKEM768` and `x25519`.
+
+- **What the program receives:** the ClientHello that the client sent, as bytes. The starter already
+  splits it into the list of groups and the key shares, and puts it together again.
+- **What it must return:** the ClientHello that the server will read, as bytes.
+
+Every game makes new keys and new random values. A game is won only when all of these are true:
+
+1. The server accepts the message and chooses `x25519`. It takes the first group in the list that it
+   supports. It refuses wrong lengths, a group that is listed twice, a key share for a group that is
+   not in the list, and key shares in another order than the list.
+2. Both ends compute the same X25519 key, so the handshake without transcript binding completes.
+3. With TLS 1.3 transcript binding, the same message makes the server's Finished wrong for the client,
+   so the handshake aborts.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. The
+worked solution wins every game. The starter returns the message unchanged and wins none. The solution
+also wins none when it removes `x25519` instead of `X25519MLKEM768`. A program that sends
+another key share than the client's loses as well, because the two ends get different keys. An
+exception, a wrong return type or a timeout stops the run as an error and is never counted as a win.
+The result is about this lab's model of the negotiation. It does not mean that TLS 1.3 can be
+downgraded this way: with its transcript binding, the same change is caught.
+
+The X25519 and ML-KEM-768 keys, the key schedule and the Finished value come from `src/kex/` and
+`src/negotiation/transcript.ts`, the same code that the exhibits use. The rules of the game are in
+`src/challenge/strip-offer.ts`. The game uses the short ClientHello of this lab, not a complete one,
+and no message leaves the page. When the server chooses `x25519` and finds no key share for it, the
+game is lost. A real TLS 1.3 server would ask the client for one with a HelloRetryRequest. Python runs
+in the browser with Pyodide, which is served from this site. The page loads it only when a student
+runs a program for the first time.
+
+**Python kit.** The panel links to `downgrade-wire-python-kit.zip`, which plays the same game on your
+own computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/),
+with its own [README](python/README.md).
 
 ## When to Use It
 
@@ -143,10 +188,13 @@ Its entropy values and device counts are dated study results, not current preval
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm test           # unit tests + KATs (Vitest)
+npm test           # Python kit tests, then unit tests + KATs (Vitest)
 npm run build      # typecheck + production build
 npm run test:a11y  # axe-core WCAG 2.1 A/AA gate (both themes)
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
+
+The kit tests need Python 3.10 or newer.
 
 ## Related Demos
 
@@ -179,6 +227,16 @@ The Vitest suite includes these known-answer tests:
   preferred-vs-required, rejection of a valid below-floor result even when the
   transcript matches, and degenerate cases.
 - `src/negotiation/failopen.test.ts` — fail-closed vs fail-open retry outcomes.
+- `src/challenge/strip-offer.test.ts` — the rules of the Challenge: X25519 against **RFC 7748
+  §6.1**, the server's handshake secret and Finished against the **RFC 8448** trace, 13 fixed messages
+  with keys and Finished values from a different library, 18 messages that the server must refuse, and
+  the same handshake as the exhibits.
+
+**Challenge checks:** 10 of the unit tests and 11 tests for the Python kit cover the game, which exists
+once in TypeScript and once in Python. `e2e/challenge.spec.ts` runs real Python in the page.
+`npm run test:challenge-mutations` puts 47 deliberate mistakes into the rules, one at a time. Each one
+changes the production build, and a named test must fail. The hashes are in
+`mutation-evidence-challenge.json`.
 
 **Narrative-correctness gate:** `e2e/strip.spec.ts` (Playwright) asserts the copy
 that appears with each outcome — unbound-strip ⇒ `COMPLETED` + `DOWNGRADE — ALARM`,

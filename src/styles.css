@@ -462,6 +462,55 @@ body {
 /* The strip mark, drawn here rather than written as DOM text. */
 .pkt-remove::before { content: "\2715"; }
 
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+#app > .challenge-callout {
+  margin: 0 0 1.4rem;
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent-text);
+  border-radius: 10px;
+  background-color: var(--surface);
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: color-mix(in srgb, var(--accent) 25%, var(--surface-2));
+  --student-border: var(--border);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok-text);
+  --student-ok-bg: color-mix(in srgb, var(--ok-text) 10%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--warn-text);
+  --student-warning-bg: color-mix(in srgb, var(--warn-text) 10%, var(--surface));
+  --student-alarm: var(--alarm-text);
+  --student-alarm-bg: color-mix(in srgb, var(--alarm-text) 10%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-display: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --student-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  box-sizing: border-box;
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  scroll-margin-top: 5rem;
+}
+/* The shared panel would use the pink link colour here, and white text is hard to read on it. */
+#challenge .action-btn.primary:hover { background-color: var(--accent-strong); }
+
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {
   width: calc(100% - 2rem);

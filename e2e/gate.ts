@@ -223,7 +223,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Only in the page itself. The Challenge runs student code in a sandboxed frame. That
+  // frame has no storage, so this line would throw there and look like an error of the page.
+  await page.addInitScript((t) => {
+    if (window === window.top) localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -272,8 +276,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // Exactly one disclosure ships on the page, and it ships shut. The MAC-diff
   // `.expert` panel is created per run and so cannot exist yet.
-  await expect(page.locator('details')).toHaveCount(1);
-  await expect(page.locator('details[open]')).toHaveCount(0);
+  await expect(page.locator('main details')).toHaveCount(1);
+  await expect(page.locator('main details[open]')).toHaveCount(0);
 
   await settle(page);
   await expectNotBlank(page, `${theme} first paint`);
@@ -614,7 +618,7 @@ const stripVerdict = (page: Page) => page.locator('#strip .strip-results .indica
 
 /** Open one `<details>` the way a reader does, and assert it opened. */
 async function openDisclosure(page: Page, summaryText: RegExp): Promise<void> {
-  const summary = page.locator('details > summary').filter({ hasText: summaryText });
+  const summary = page.locator('main details > summary').filter({ hasText: summaryText });
   await summary.click();
   await expect(summary.locator('..')).toHaveAttribute('open', '');
 }
@@ -850,4 +854,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#failopen .attempt')).toHaveCount(1);
   await expect(page.locator('#failopen .chip-ok')).toContainText('the client refused to weaken');
   await scanAt('fail-closed gives up, one attempt and no downgrade');
+
+  // ── The Challenge ─────────────────────────────────────────────────────────
+  // Every folded part open, once with a finished batch and once with a run
+  // that stopped on an error.
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('the Challenge with a finished batch, every folded part open');
+  await page.locator('#student-code').fill('def build_input(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('the Challenge with a run that stopped on an error');
 }
