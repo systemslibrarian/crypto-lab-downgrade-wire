@@ -68,24 +68,28 @@ body {
   line-height: 1.55;
 }
 
-#app {
+/* The page's one content column. `.page-end` holds the Challenge, Further reading, Related demos and the footer,
+   outside #app so that the element defaults below do not reach the shared Challenge panel. */
+#app,
+.page-end {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0 clamp(1rem, 3vw, 2rem);
 }
 
-/* Scope element defaults to #app so they never fight the always-dark top bar. */
+/* Scope element defaults to #app so they never fight the always-dark top bar.
+   The exhibit strip's cells are links with a look of their own, so the link and focus defaults skip them. */
 #app p { margin: 0.6rem 0; }
 #app h2 { margin: 0 0 0.4rem; font-size: 1.35rem; line-height: 1.25; }
 #app h3 { margin: 0.6rem 0 0.4rem; font-size: 1.02rem; }
-#app a { color: var(--accent-text); text-decoration: underline; }
-#app a:hover { text-decoration-thickness: 2px; }
+#app a:not(.exhibit-strip-item) { color: var(--accent-text); text-decoration: underline; }
+#app a:not(.exhibit-strip-item):hover { text-decoration-thickness: 2px; }
 #app code {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   font-size: 0.92em;
 }
 #app button { font: inherit; }
-#app :focus-visible {
+#app :focus-visible:not(.exhibit-strip-item) {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
   border-radius: 3px;
@@ -107,8 +111,62 @@ body {
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
 
+/* ---- Exhibit strip: the jump menu to every exhibit, then the Challenge ----
+   --strip-line is the cell boundary: the control-border colour, 3:1 against the page and against a cell, hovered or
+   not. Each cell draws its own top and left line; the list draws the right and bottom edge. The underline, the focus
+   ring and the number use --accent-text, this lab's accent that reaches 3:1 on the dark surface. */
+.exhibit-strip { --strip-line: var(--border-strong); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent-text); }
+.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--accent-text); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 /* ---- Panels ---- */
 .lab-main { display: flex; flex-direction: column; gap: 1.4rem; padding-bottom: 2.5rem; }
+/* A jump from the strip brings the panel's top just under the sticky top bar. */
+.lab-main > .panel { scroll-margin-top: 5rem; }
 .panel {
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -448,17 +506,6 @@ body {
 .nongoal-card h3 { margin: 0 0 0.3rem; }
 .nongoal-link { color: var(--text-dim); font-size: 0.88rem; margin: 0.4rem 0 0; }
 
-/* ---- Scripture footer ---- */
-.scripture-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 2.5rem;
-  padding: 1.4rem 1rem 1.8rem;
-  text-align: center;
-  color: var(--text-dim);
-  font-style: italic;
-}
-.scripture-footer p { margin: 0; }
-
 /* The strip mark, drawn here rather than written as DOM text. */
 .pkt-remove::before { content: "\2715"; }
 
@@ -500,9 +547,7 @@ body {
   --student-display: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --student-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   box-sizing: border-box;
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 0 auto 1.5rem;
+  margin: 0 0 1.5rem;
   padding: 1rem 1.1rem;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -511,31 +556,26 @@ body {
 /* The shared panel would use the pink link colour here, and white text is hard to read on it. */
 #challenge .action-btn.primary:hover { background-color: var(--accent-strong); }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ---- The end of the page: Further reading and Related demos (generated by scripts/reading-sync.mjs from
+   src/reading.json and src/related.json), then the verse. They sit in .page-end, the column of #app. Links and chip
+   boundaries use --accent-text and --border-strong, this lab's colours that reach 4.5:1 and 3:1 on the dark page. ---- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
-
-/* Related demos, generated after Further reading by scripts/reading-sync.mjs (npm run reading:write). */
-.related-demos {
-  box-sizing: border-box;
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 0 auto 1.5rem;
-}
+#further-reading h2,
 .related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
 .related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .related-demos a {
   display: inline-block;
@@ -548,3 +588,8 @@ body {
 .related-demos a:hover,
 .related-demos a:focus-visible { border-color: var(--accent-text); text-decoration: underline; }
 .related-demos a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
