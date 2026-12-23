@@ -66,6 +66,119 @@
       "catalogRowAtCheck": 46174,
       "citation": "T. Dierks, E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.2. RFC 5246, 2008.",
       "editionNote": "Historical TLS 1.2 specification. The publisher lists it as obsoleted by later TLS specifications."
+    },
+    {
+      "doi": "10.1109/eurosp.2016.18",
+      "title": "The OPTLS Protocol and TLS 1.3",
+      "authors": [
+        "Hugo Krawczyk",
+        "Hoeteck Wee"
+      ],
+      "year": 2016,
+      "venue": "2016 IEEE European Symposium on Security and Privacy (EuroS&P), pp. 81–96",
+      "citation": "H. Krawczyk, H. Wee. The OPTLS Protocol and TLS 1.3. IEEE European Symposium on Security and Privacy (EuroS&P), 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/eurosp.2016.18",
+      "catalogId": "EP2015-0978",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row. The row gives 2015, the year of the IACR ePrint posting (2015/978); OpenAlex gives 2016 for this DOI, the year of the EuroS&P proceedings, which the citation uses.",
+      "checkedUtc": "2026-12-23T04:01:30Z"
+    },
+    {
+      "doi": "10.1109/sp.2016.37",
+      "title": "Downgrade Resilience in Key-Exchange Protocols",
+      "authors": [
+        "Karthikeyan Bhargavan",
+        "Christina Brzuska",
+        "Cédric Fournet",
+        "Matthew Green",
+        "Markulf Kohlweiss",
+        "Santiago Zanella-Béguelin"
+      ],
+      "year": 2016,
+      "venue": "2016 IEEE Symposium on Security and Privacy (SP), pp. 506–525",
+      "citation": "K. Bhargavan, C. Brzuska, C. Fournet, M. Green, M. Kohlweiss, S. Zanella-Béguelin. Downgrade Resilience in Key-Exchange Protocols. IEEE Symposium on Security and Privacy (S&P), 2016.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2016.37",
+      "catalogId": "CL9798",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row.",
+      "checkedUtc": "2026-12-23T04:01:30Z"
+    },
+    {
+      "doi": "10.1109/sp.2015.39",
+      "title": "A Messy State of the Union: Taming the Composite State Machines of TLS",
+      "authors": [
+        "Benjamin Beurdouche",
+        "Karthikeyan Bhargavan",
+        "Antoine Delignat-Lavaud",
+        "Cédric Fournet",
+        "Markulf Kohlweiss",
+        "Alfredo Pironti",
+        "Pierre-Yves Strub",
+        "Jean Karim Zinzindohoué"
+      ],
+      "year": 2015,
+      "venue": "2015 IEEE Symposium on Security and Privacy, pp. 535–552",
+      "citation": "B. Beurdouche, K. Bhargavan, A. Delignat-Lavaud, C. Fournet, M. Kohlweiss, A. Pironti, P.-Y. Strub, J. K. Zinzindohoué. A Messy State of the Union: Taming the Composite State Machines of TLS. IEEE Symposium on Security and Privacy (S&P), 2015.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2015.39",
+      "catalogId": "CL18464",
+      "catalogIdentityStatus": "DOI, title and year matched the Master Catalog row; the catalog row carries no author list, so the first author was taken from OpenAlex.",
+      "checkedUtc": "2026-12-23T04:01:30Z"
+    },
+    {
+      "doi": "10.1145/2810103.2813707",
+      "title": "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice",
+      "authors": [
+        "David Adrian",
+        "Karthikeyan Bhargavan",
+        "Zakir Durumeric",
+        "Pierrick Gaudry",
+        "Matthew Green",
+        "J. Alex Halderman",
+        "Nadia Heninger",
+        "Drew Springall",
+        "Emmanuel Thomé",
+        "Luke Valenta",
+        "Benjamin VanderSloot",
+        "Eric Wustrow",
+        "Santiago Zanella-Béguelin",
+        "Paul Zimmermann"
+      ],
+      "year": 2015,
+      "venue": "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security (CCS 2015), pp. 5–17",
+      "citation": "D. Adrian et al. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), 2015.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813707",
+      "catalogId": "CL10326",
+      "catalogIdentityStatus": "DOI, year and first author matched the Master Catalog row. The row gives the main title only (Imperfect Forward Secrecy); OpenAlex adds the subtitle, which the citation uses.",
+      "checkedUtc": "2026-12-23T04:01:30Z"
+    },
+    {
+      "doi": "10.1007/978-3-030-01704-0_27",
+      "title": "What’s in a Downgrade? A Taxonomy of Downgrade Attacks in the TLS Protocol and Application Protocols Using TLS",
+      "authors": [
+        "Eman Salem Alashwali",
+        "Kasper Bonne Rasmussen"
+      ],
+      "year": 2018,
+      "venue": "Security and Privacy in Communication Networks (SecureComm 2018), LNICST 255, pp. 468–487",
+      "citation": "E. S. Alashwali, K. Rasmussen. What’s in a Downgrade? A Taxonomy of Downgrade Attacks in the TLS Protocol and Application Protocols Using TLS. Security and Privacy in Communication Networks (SecureComm 2018), LNICST 255, Springer, 2018.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-01704-0_27",
+      "catalogId": "CL9640",
+      "catalogIdentityStatus": "DOI, title and first author matched the Master Catalog row. The row gives 2019; OpenAlex gives the publication date 2018-12-29 for this DOI, which the citation uses. OpenAlex has no abstract for this DOI, so the note was checked against the OpenAlex abstract of the same paper as an arXiv preprint (10.48550/arXiv.1809.05681).",
+      "checkedUtc": "2026-12-23T04:01:30Z"
+    },
+    {
+      "doi": "10.1145/3394497",
+      "title": "Key Negotiation Downgrade Attacks on Bluetooth and Bluetooth Low Energy",
+      "authors": [
+        "Daniele Antonioli",
+        "Nils Ole Tippenhauer",
+        "Kasper Bonne Rasmussen"
+      ],
+      "year": 2020,
+      "venue": "ACM Transactions on Privacy and Security 23(3), pp. 1–28",
+      "citation": "D. Antonioli, N. O. Tippenhauer, K. Rasmussen. Key Negotiation Downgrade Attacks on Bluetooth and Bluetooth Low Energy. ACM Transactions on Privacy and Security 23(3), 2020.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3394497",
+      "catalogId": "CL12092",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row.",
+      "checkedUtc": "2026-12-23T04:01:30Z"
     }
   ]
 }

@@ -196,13 +196,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 
 The kit tests need Python 3.10 or newer.
 
-## Related Demos
-
-- [`crypto-lab-hybrid-wire`](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/) — the X25519 + ML-KEM-768 hybrid key exchange this lab consumes.
-- [`crypto-lab-hybrid-guide`](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/) — how and why hybrid key exchange composes two KEMs.
-- [`crypto-lab-tls-handshake`](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) — the full TLS 1.3 handshake this lab draws one slice from.
-- [`crypto-lab-harvest-timeline`](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/) — the "harvest now, decrypt later" threat that makes the downgrade matter.
-
 ## Build & Verify
 
 The Vitest suite includes these known-answer tests:
@@ -264,9 +257,28 @@ models none of those network costs.
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **TLS 1.3 protocol reference.** E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. [doi:10.17487/RFC9846](https://doi.org/10.17487/RFC9846). The current published protocol specification for the TLS 1.3 discussion.
+- **Origin of the TLS 1.3 handshake design.** H. Krawczyk, H. Wee. The OPTLS Protocol and TLS 1.3. IEEE European Symposium on Security and Privacy (EuroS&P), 2016. [doi:10.1109/eurosp.2016.18](https://doi.org/10.1109/eurosp.2016.18). Presents the Diffie-Hellman-based OPTLS key exchange, its design rationale and its analysis; the TLS 1.3 drafts built the cryptographic core of their handshake on it, the handshake whose key schedule and Finished check this lab writes out.
+- **Downgrade resilience in key exchange.** K. Bhargavan, C. Brzuska, C. Fournet, M. Green, M. Kohlweiss, S. Zanella-Béguelin. Downgrade Resilience in Key-Exchange Protocols. IEEE Symposium on Security and Privacy (S&P), 2016. [doi:10.1109/sp.2016.37](https://doi.org/10.1109/sp.2016.37). Defines downgrade security for key exchanges whose peers negotiate a mode in their first messages, classifies known and new downgrade attacks, and describes design patterns that prevent them, applied to a draft of TLS 1.3: the general form of the attack in “Break it yourself: strip the offer” and the Challenge, and of the defenses compared in the exhibits on server policy and the downgrade sentinel.
 - **Historical TLS 1.2 protocol reference.** T. Dierks, E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.2. RFC 5246, 2008. [doi:10.17487/rfc5246](https://doi.org/10.17487/rfc5246). The earlier protocol specification for the historical comparison.
+- **FREAK and TLS state-machine attacks.** B. Beurdouche, K. Bhargavan, A. Delignat-Lavaud, C. Fournet, M. Kohlweiss, A. Pironti, P.-Y. Strub, J. K. Zinzindohoué. A Messy State of the Union: Taming the Composite State Machines of TLS. IEEE Symposium on Security and Privacy (S&P), 2015. [doi:10.1109/sp.2015.39](https://doi.org/10.1109/sp.2015.39). Tests open-source TLS libraries for state-machine bugs and finds flaws, FREAK among them, that let a network attacker break into connections between authenticated clients and servers: the FREAK case in “The same shape, for thirty years”.
+- **Logjam: downgrade to export-grade Diffie-Hellman.** D. Adrian et al. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), 2015. [doi:10.1145/2810103.2813707](https://doi.org/10.1145/2810103.2813707). Presents Logjam, a TLS flaw that lets a man-in-the-middle downgrade connections to export-grade Diffie-Hellman, and the number field sieve discrete logs that finish the attack (a week of precomputation per 512-bit group, then about a minute per discrete log): the Logjam case in “The same shape, for thirty years”.
+- **Taxonomy of TLS downgrade attacks.** E. S. Alashwali, K. Rasmussen. What’s in a Downgrade? A Taxonomy of Downgrade Attacks in the TLS Protocol and Application Protocols Using TLS. Security and Privacy in Communication Networks (SecureComm 2018), LNICST 255, Springer, 2018. [doi:10.1007/978-3-030-01704-0_27](https://doi.org/10.1007/978-3-030-01704-0_27). Classifies fifteen published downgrade attacks by the protocol element targeted, the vulnerability exploited, the attack method and the damage caused; the four-axis comparison in “The same shape, for thirty years” reproduces its classification of FREAK, Logjam and POODLE.
+- **Key negotiation downgrade in Bluetooth (KNOB).** D. Antonioli, N. O. Tippenhauer, K. Rasmussen. Key Negotiation Downgrade Attacks on Bluetooth and Bluetooth Low Energy. ACM Transactions on Privacy and Security 23(3), 2020. [doi:10.1145/3394497](https://doi.org/10.1145/3394497). Shows standard-compliant attacks that downgrade the entropy of any Bluetooth session key to 1 byte and of BLE long-term and session keys to 7 bytes, runs them against 38 Bluetooth and 19 BLE devices, and proposes countermeasures: the cross-protocol case at the end of “The same shape, for thirty years”.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Hybrid Wire](https://systemslibrarian.github.io/crypto-lab-hybrid-wire/)
+- [Hybrid Guide](https://systemslibrarian.github.io/crypto-lab-hybrid-guide/)
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [Harvest Timeline](https://systemslibrarian.github.io/crypto-lab-harvest-timeline/)
+
+<!-- END GENERATED RELATED DEMOS -->

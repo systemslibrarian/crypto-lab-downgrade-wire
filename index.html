@@ -147,14 +147,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Background construction papers and specifications for the components used or compared in this lab.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>TLS 1.3 protocol reference.</strong> E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.3. RFC 9846, RFC Editor, 2026. <a href="https://doi.org/10.17487/RFC9846" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9846</a>. The current published protocol specification for the TLS 1.3 discussion.</li>
+      <li><strong>Origin of the TLS 1.3 handshake design.</strong> H. Krawczyk, H. Wee. The OPTLS Protocol and TLS 1.3. IEEE European Symposium on Security and Privacy (EuroS&amp;P), 2016. <a href="https://doi.org/10.1109/eurosp.2016.18" target="_blank" rel="noopener noreferrer">doi:10.1109/eurosp.2016.18</a>. Presents the Diffie-Hellman-based OPTLS key exchange, its design rationale and its analysis; the TLS 1.3 drafts built the cryptographic core of their handshake on it, the handshake whose key schedule and Finished check this lab writes out.</li>
+      <li><strong>Downgrade resilience in key exchange.</strong> K. Bhargavan, C. Brzuska, C. Fournet, M. Green, M. Kohlweiss, S. Zanella-Béguelin. Downgrade Resilience in Key-Exchange Protocols. IEEE Symposium on Security and Privacy (S&amp;P), 2016. <a href="https://doi.org/10.1109/sp.2016.37" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2016.37</a>. Defines downgrade security for key exchanges whose peers negotiate a mode in their first messages, classifies known and new downgrade attacks, and describes design patterns that prevent them, applied to a draft of TLS 1.3: the general form of the attack in “Break it yourself: strip the offer” and the Challenge, and of the defenses compared in the exhibits on server policy and the downgrade sentinel.</li>
       <li><strong>Historical TLS 1.2 protocol reference.</strong> T. Dierks, E. Rescorla. The Transport Layer Security (TLS) Protocol Version 1.2. RFC 5246, 2008. <a href="https://doi.org/10.17487/rfc5246" target="_blank" rel="noopener noreferrer">doi:10.17487/rfc5246</a>. The earlier protocol specification for the historical comparison.</li>
+      <li><strong>FREAK and TLS state-machine attacks.</strong> B. Beurdouche, K. Bhargavan, A. Delignat-Lavaud, C. Fournet, M. Kohlweiss, A. Pironti, P.-Y. Strub, J. K. Zinzindohoué. A Messy State of the Union: Taming the Composite State Machines of TLS. IEEE Symposium on Security and Privacy (S&amp;P), 2015. <a href="https://doi.org/10.1109/sp.2015.39" target="_blank" rel="noopener noreferrer">doi:10.1109/sp.2015.39</a>. Tests open-source TLS libraries for state-machine bugs and finds flaws, FREAK among them, that let a network attacker break into connections between authenticated clients and servers: the FREAK case in “The same shape, for thirty years”.</li>
+      <li><strong>Logjam: downgrade to export-grade Diffie-Hellman.</strong> D. Adrian et al. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), 2015. <a href="https://doi.org/10.1145/2810103.2813707" target="_blank" rel="noopener noreferrer">doi:10.1145/2810103.2813707</a>. Presents Logjam, a TLS flaw that lets a man-in-the-middle downgrade connections to export-grade Diffie-Hellman, and the number field sieve discrete logs that finish the attack (a week of precomputation per 512-bit group, then about a minute per discrete log): the Logjam case in “The same shape, for thirty years”.</li>
+      <li><strong>Taxonomy of TLS downgrade attacks.</strong> E. S. Alashwali, K. Rasmussen. What’s in a Downgrade? A Taxonomy of Downgrade Attacks in the TLS Protocol and Application Protocols Using TLS. Security and Privacy in Communication Networks (SecureComm 2018), LNICST 255, Springer, 2018. <a href="https://doi.org/10.1007/978-3-030-01704-0_27" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-01704-0_27</a>. Classifies fifteen published downgrade attacks by the protocol element targeted, the vulnerability exploited, the attack method and the damage caused; the four-axis comparison in “The same shape, for thirty years” reproduces its classification of FREAK, Logjam and POODLE.</li>
+      <li><strong>Key negotiation downgrade in Bluetooth (KNOB).</strong> D. Antonioli, N. O. Tippenhauer, K. Rasmussen. Key Negotiation Downgrade Attacks on Bluetooth and Bluetooth Low Energy. ACM Transactions on Privacy and Security 23(3), 2020. <a href="https://doi.org/10.1145/3394497" target="_blank" rel="noopener noreferrer">doi:10.1145/3394497</a>. Shows standard-compliant attacks that downgrade the entropy of any Bluetooth session key to 1 byte and of BLE long-term and session keys to 7 bytes, runs them against 38 Bluetooth and 19 BLE devices, and proposes countermeasures: the cross-protocol case at the end of “The same shape, for thirty years”.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/">Hybrid Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hybrid-guide/">Hybrid Guide</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-tls-handshake/">TLS Handshake</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-harvest-timeline/">Harvest Timeline</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
