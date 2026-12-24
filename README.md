@@ -225,7 +225,7 @@ The Vitest suite includes these known-answer tests:
   with keys and Finished values from a different library, 18 messages that the server must refuse, and
   the same handshake as the exhibits.
 
-**Challenge checks:** 10 of the unit tests and 11 tests for the Python kit cover the game, which exists
+**Challenge checks:** 10 of the unit tests and 18 tests for the Python kit cover the game, which exists
 once in TypeScript and once in Python. `e2e/challenge.spec.ts` runs real Python in the page.
 `npm run test:challenge-mutations` puts 47 deliberate mistakes into the rules, one at a time. Each one
 changes the production build, and a named test must fail. The hashes are in
