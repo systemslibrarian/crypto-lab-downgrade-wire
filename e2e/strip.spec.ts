@@ -13,6 +13,18 @@ test.describe('strip panel narrative correctness', () => {
     await expect(results.locator('.chip-neutral')).toContainText('Handshake COMPLETED on x25519');
     await expect(results.locator('.chip-alarm')).toContainText('DOWNGRADE — ALARM');
     await expect(results.locator('.aha')).toContainText('neither side ever learns');
+    // The value shown is the key-exchange output, before the TLS key schedule.
+    await expect(results).toContainText('X25519 shared secret (32 bytes)');
+    await expect(results).toContainText('not yet a session key');
+    await expect(results).not.toContainText('session key established');
+  });
+
+  test('honest handshake → the hybrid shared secret is named for what it is', async ({ page }) => {
+    await page.goto('.');
+    await page.locator('#strip-run').click(); // nothing stripped, default binding
+    const results = page.locator('#strip .strip-results');
+    await expect(results).toContainText('Hybrid shared secret (64 bytes');
+    await expect(results).toContainText('not yet a session key');
   });
 
   test('bound + stripped hybrid → ABORTED, DEFENSE HELD, and NO downgrade aha', async ({ page }) => {

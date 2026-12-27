@@ -79,7 +79,7 @@ function encodeServerHello(selected: GroupId, serverRandom: Uint8Array): Uint8Ar
 // ── Real key exchange for the negotiated group ───────────────────────────────
 
 export interface KexDetail {
-  sessionKey: Uint8Array;
+  sharedSecret: Uint8Array;
   x25519Secret: Uint8Array;
   mlkemSecret: Uint8Array | null;
   usedPQ: boolean;
@@ -103,15 +103,15 @@ async function completeKex(group: GroupId, clientShare: ClientShare): Promise<Ke
   void zServer; // equal to zClient by construction; kept to model both endpoints
 
   if (!GROUPS[group].postQuantum || !clientShare.mlkem) {
-    return { sessionKey: zClient, x25519Secret: zClient, mlkemSecret: null, usedPQ: false };
+    return { sharedSecret: zClient, x25519Secret: zClient, mlkemSecret: null, usedPQ: false };
   }
 
   // Server encapsulates against the client's ML-KEM encapsulation key; the client
   // decapsulates with its private key — a genuine ML-KEM-768 exchange.
   const { sharedSecret: kemServer, ciphertext } = await mlkemEncapsulate(clientShare.mlkem.publicKey);
   const kemClient = await mlkemDecapsulate(ciphertext, clientShare.mlkem.privateKey);
-  const sessionKey = concatBytes(kemClient, zClient);
-  return { sessionKey, x25519Secret: zClient, mlkemSecret: kemServer, usedPQ: true };
+  const sharedSecret = concatBytes(kemClient, zClient);
+  return { sharedSecret, x25519Secret: zClient, mlkemSecret: kemServer, usedPQ: true };
 }
 
 // ── Negotiation ──────────────────────────────────────────────────────────────
@@ -136,10 +136,10 @@ function consequenceFor(verdict: Verdict, group: GroupId | null): string {
   switch (verdict) {
     case 'SECURE':
       return group && GROUPS[group].postQuantum
-        ? 'Both endpoints agreed X25519MLKEM768. The session key mixes in the ML-KEM-768 secret, so traffic recorded today stays confidential even against a future quantum computer.'
+        ? 'Both endpoints agreed X25519MLKEM768. The session keys also depend on the ML-KEM-768 secret, so traffic recorded today stays confidential even against a future quantum computer.'
         : 'The handshake completed on the group both sides offered — no stronger option was stripped.';
     case 'DOWNGRADE_ALARM':
-      return 'Both endpoints support X25519MLKEM768, yet the agreed key is pure X25519. Confidentiality now rests on the elliptic-curve discrete-log problem alone, so recorded traffic is exposed to future quantum decryption (harvest-now, decrypt-later). This weakens the KEY EXCHANGE only — authentication and signing keys are untouched, and no attacker can read this traffic today.';
+      return 'Both endpoints support X25519MLKEM768, yet the agreed secret comes from X25519 alone. Confidentiality now rests on the elliptic-curve discrete-log problem alone, so recorded traffic is exposed to future quantum decryption (harvest-now, decrypt-later). This weakens the KEY EXCHANGE only — authentication and signing keys are untouched, and no attacker can read this traffic today.';
     case 'DEFENSE_HELD':
       return 'The client Finished commits to the list it actually sent; the server built its transcript over the stripped list. The MACs diverge, so the endpoint aborts before any application data flows. Transcript binding detects the strip — it does not repair it.';
     case 'POLICY_DENIED':
@@ -169,7 +169,7 @@ export async function runHandshake(config: HandshakeConfig): Promise<HandshakeRe
     return {
       ...base,
       negotiatedGroup: null,
-      sessionKey: null,
+      sharedSecret: null,
       crypto: { kind: 'no-shared-group' } as CryptoOutcome,
       verdict: 'NO_CONNECTION',
       finished: null,
@@ -205,8 +205,8 @@ export async function runHandshake(config: HandshakeConfig): Promise<HandshakeRe
     // Real TLS 1.3: the handshake traffic secrets — and thus the Finished keys —
     // are derived from (ECDHE ∪ transcript), and the Finished MAC covers the
     // transcript. Two independent bindings, both broken by a strip.
-    const clientSecrets = deriveHandshakeSecrets(kex.sessionKey, clientView);
-    const serverSecrets = deriveHandshakeSecrets(kex.sessionKey, serverView);
+    const clientSecrets = deriveHandshakeSecrets(kex.sharedSecret, clientView);
+    const serverSecrets = deriveHandshakeSecrets(kex.sharedSecret, serverView);
     const serverFinishedSent = finishedMac(
       deriveFinishedKey(serverSecrets.serverHandshakeTrafficSecret),
       serverView,
@@ -264,7 +264,7 @@ export async function runHandshake(config: HandshakeConfig): Promise<HandshakeRe
   return {
     ...base,
     negotiatedGroup,
-    sessionKey: completed ? kex.sessionKey : null,
+    sharedSecret: completed ? kex.sharedSecret : null,
     crypto: crypto_,
     verdict,
     finished,

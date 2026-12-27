@@ -11,7 +11,7 @@ import {
   groupChip,
   macDiff,
   resultIndicator,
-  sessionKeyLine,
+  sharedSecretLine,
   verdictIndicator,
 } from './render';
 
@@ -204,7 +204,7 @@ export function stripPanel(): HTMLElement {
     results.append(
       h('div', { class: 'indicator-pair' }, resultIndicator(r.crypto), verdictIndicator(r.verdict)),
       h('p', { class: 'consequence', text: r.consequence }),
-      sessionKeyLine(r.sessionKey),
+      sharedSecretLine(r.sharedSecret),
     );
     if (r.finished) {
       results.append(

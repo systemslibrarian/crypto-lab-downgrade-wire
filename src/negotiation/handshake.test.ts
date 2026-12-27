@@ -24,8 +24,8 @@ describe('honest handshake (no attacker)', () => {
     expect(r.crypto).toEqual({ kind: 'completed', group: 'X25519MLKEM768' });
     expect(r.verdict).toBe('SECURE');
     expect(r.finished?.verified).toBe(true);
-    // Hybrid session key = ML-KEM secret (32) ‖ X25519 secret (32).
-    expect(r.sessionKey).toHaveLength(64);
+    // Hybrid shared secret = ML-KEM secret (32) ‖ X25519 secret (32).
+    expect(r.sharedSecret).toHaveLength(64);
   });
 });
 
@@ -38,7 +38,7 @@ describe('the strip, without transcript binding (the counterfactual)', () => {
     expect(r.crypto).toEqual({ kind: 'completed', group: 'x25519' });
     expect(r.verdict).toBe('DOWNGRADE_ALARM');
     expect(r.bothSidesSupportedPQ).toBe(true);
-    expect(r.sessionKey).toHaveLength(32); // real X25519 key, genuinely established
+    expect(r.sharedSecret).toHaveLength(32); // real X25519 secret, genuinely agreed
   });
 
   it('consequence names encryption-key exposure, not authentication (Constraint B)', async () => {
@@ -55,7 +55,7 @@ describe('the same strip, with transcript binding on (the defense)', () => {
     expect(r.crypto).toEqual({ kind: 'aborted', reason: 'finished-mismatch' });
     expect(r.verdict).toBe('DEFENSE_HELD');
     expect(r.finished?.verified).toBe(false);
-    expect(r.sessionKey).toBeNull();
+    expect(r.sharedSecret).toBeNull();
     // The transcripts genuinely differ, and so do the MACs.
     const f = r.finished!;
     expect(f.clientOfferHex).not.toBe(f.serverSawHex);
@@ -76,7 +76,7 @@ describe('policy: PQC preferred vs PQC required (same strip, one config line)', 
     );
     expect(r.crypto).toEqual({ kind: 'aborted', reason: 'policy-reject' });
     expect(r.verdict).toBe('POLICY_DENIED');
-    expect(r.sessionKey).toBeNull();
+    expect(r.sharedSecret).toBeNull();
   });
 
   it('preferred accepts the downgraded suite (binding off)', async () => {
@@ -95,7 +95,7 @@ describe('policy: PQC preferred vs PQC required (same strip, one config line)', 
     expect(r.finished?.clientOfferHex).toBe(r.finished?.serverSawHex);
     expect(r.crypto).toEqual({ kind: 'aborted', reason: 'policy-reject' });
     expect(r.verdict).toBe('POLICY_DENIED');
-    expect(r.sessionKey).toBeNull();
+    expect(r.sharedSecret).toBeNull();
   });
 });
 

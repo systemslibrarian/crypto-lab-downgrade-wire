@@ -62,8 +62,8 @@ export interface HandshakeResult {
   clientSentList: GroupId[];
   serverReceivedList: GroupId[];
   negotiatedGroup: GroupId | null;
-  /** Real session key both sides derived for the negotiated group (equal bytes). */
-  sessionKey: Uint8Array | null;
+  /** Shared secret of the negotiated group, before the key schedule. */
+  sharedSecret: Uint8Array | null;
   bothSidesSupportedPQ: boolean;
   crypto: CryptoOutcome;
   verdict: Verdict;

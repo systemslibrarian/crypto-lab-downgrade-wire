@@ -212,11 +212,14 @@ export function macDiff(f: FinishedEvidence): HTMLElement {
   );
 }
 
-export function sessionKeyLine(sessionKey: Uint8Array | null): HTMLElement {
+export function sharedSecretLine(secret: Uint8Array | null): HTMLElement {
+  if (!secret) return h('p', { class: 'note', text: 'No session key was established.' });
+  const label = secret.length === 64
+    ? 'Hybrid shared secret (64 bytes: ML-KEM-768, then X25519): '
+    : `X25519 shared secret (${secret.length} bytes): `;
   return h('p', { class: 'note' },
-    sessionKey
-      ? `Real session key established (${sessionKey.length} bytes): `
-      : 'No session key was established.',
-    sessionKey ? h('code', { class: 'inline-hex', text: shortHex(sessionKey, 14) }) : null,
+    label,
+    h('code', { class: 'inline-hex', text: shortHex(secret, 14) }),
+    ' This is not yet a session key. TLS 1.3 feeds it into its key schedule and derives the traffic keys from it.',
   );
 }
