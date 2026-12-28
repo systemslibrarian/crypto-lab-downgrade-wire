@@ -82,7 +82,7 @@ counterfactual used to show what TLS 1.3 prevents.
 ## Challenge: Strip the Offer in Python
 
 The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-downgrade-wire/#challenge)
-lets students write and run Python in the page. It has one exercise at beginner level: the attack
+lets students write and run Python in the page. It has one exercise at intermediate level: the attack
 that the panel "Break it yourself: strip the offer" shows. The program stands between a client and a
 server that both support `X25519MLKEM768` and `x25519`.
 

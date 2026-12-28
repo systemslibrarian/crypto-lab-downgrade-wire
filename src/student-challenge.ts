@@ -62,7 +62,7 @@ export function mountDowngradeWireChallenge(panel: HTMLElement): StudentWorkspac
   return mountStudentWorkspace(panel, {
     exercises: [stripOffer],
     kind: 'Build',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Change one message on its way to the server, so that both ends agree on x25519 although both support X25519MLKEM768.',
