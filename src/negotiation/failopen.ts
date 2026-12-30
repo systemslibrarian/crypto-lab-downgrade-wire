@@ -1,7 +1,7 @@
 // Downgrade by denial of service. Transcript binding makes a strip fail CLOSED —
 // the handshake aborts. But if the client's reaction to failure is "retry with a
-// smaller offer," an attacker who can break the connection twice walks it back to
-// the weak suite anyway. The primitive held; the retry policy gave it away.
+// smaller offer," an attacker who breaks one connection walks it back to the weak
+// suite anyway: the client drops the hybrid group itself on the retry. The primitive held; the retry policy gave it away.
 
 import { GROUPS, type GroupId } from './groups';
 import { runHandshake } from './handshake';

@@ -485,7 +485,7 @@ export function failOpenPanel(): HTMLElement {
       h('p', { class: `chip ${win ? 'chip-alarm' : 'chip-ok'}` },
         h('span', { class: 'chip-icon', text: win ? '✗' : '✓', attrs: { 'aria-hidden': 'true' } }),
         ' ',
-        win ? 'DOWNGRADE — the attacker won by breaking the connection twice' : 'NO DOWNGRADE — the client refused to weaken',
+        win ? 'DOWNGRADE — the attacker broke one connection, and the client downgraded itself' : 'NO DOWNGRADE — the client refused to weaken',
       ),
       h('p', { class: 'note', text: r.consequence }),
     );
@@ -494,7 +494,7 @@ export function failOpenPanel(): HTMLElement {
   return panel('failopen',
     h('h2', { text: 'Downgrade by denial of service' }),
     h('p', { class: 'panel-lede', text:
-      'Transcript binding makes the strip fail closed — the handshake aborts. But what does the client do when a handshake fails? If the answer is "retry with a smaller offer," an attacker who can break the connection twice walks it back to the weak suite anyway. The primitive held; the retry policy gave it away.' }),
+      'Transcript binding makes the strip fail closed — the handshake aborts. But what does the client do when a handshake fails? If the answer is "retry with a smaller offer," an attacker who breaks one connection walks it back to the weak suite anyway: the client drops the hybrid group itself on the retry. The primitive held; the retry policy gave it away.' }),
     radioField('On handshake failure', 'retry', [
       { value: 'fail-open', label: 'Retry without PQ (fail-open)', checked: true },
       { value: 'fail-closed', label: 'Give up (fail-closed)' },

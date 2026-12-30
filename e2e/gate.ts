@@ -845,7 +845,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await page.locator('#failopen-run').click();
   await expect(page.locator('#failopen .attempt')).toHaveCount(2);
   await expect(page.locator('#failopen .chip-alarm')).toContainText(
-    'the attacker won by breaking the connection twice'
+    'the attacker broke one connection, and the client downgraded itself'
   );
   await scanAt('fail-open retry walks the connection back to x25519');
 

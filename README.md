@@ -151,7 +151,8 @@ the real key exchange and the real Finished verifier in your browser.
   signing keys, and no attacker can read the traffic today.
 - **Downgrade by denial of service.** Binding makes the strip fail closed, but if
   the client's reaction to failure is "retry with a smaller offer," an attacker who
-  can break the connection twice still walks it back to classical-only.
+  breaks one connection still walks it back to classical-only: the client drops
+  the hybrid group itself on the retry.
 - **Availability cost of "required."** "PQC required" prevents the silent downgrade
   but converts it into a hard failure — its own attack surface.
 
